@@ -1,0 +1,408 @@
+
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Be My Love ❤️</title>
+
+<style>
+* {
+    box-sizing: border-box;
+}
+
+:root {
+    --background-image: url("background.jpg");
+}
+
+body {
+    margin: 0;
+    min-height: 100vh;
+    min-height: 100dvh;
+    display: grid;
+    place-items: center;
+    font-family: Arial, sans-serif;
+    overflow: hidden;
+    background:
+        linear-gradient(135deg, #53152fbb, #160714dd),
+        var(--background-image);
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+    color: white;
+}
+
+.card {
+    width: min(92%, 440px);
+    padding: 34px 22px 28px;
+    text-align: center;
+    border: 1px solid #ff6ba8;
+    border-radius: 28px;
+    background: #210d20ef;
+    box-shadow: 0 0 35px #ff368655;
+    position: relative;
+    z-index: 1;
+}
+
+.heart {
+    font-size: 65px;
+    animation: beat 1s infinite;
+}
+
+@keyframes beat {
+    50% { transform: scale(1.18); }
+}
+
+h1 {
+    color: #ff8abd;
+    font-size: 30px;
+    margin: 12px 0;
+}
+
+p {
+    color: #f5c4d9;
+    margin: 10px 0;
+}
+
+.cat {
+    width: 145px;
+    height: 145px;
+    object-fit: contain;
+    margin: 8px auto;
+    display: block;
+    filter: drop-shadow(0 0 12px #ff8abd66);
+}
+
+/* พื้นที่ปุ่ม */
+.buttons {
+    position: relative;
+    width: 100%;
+    height: 115px;
+    margin-top: 22px;
+    display: flex;
+    justify-content: center;
+    align-items: flex-start;
+    gap: 18px;
+    padding-top: 10px;
+    border-radius: 22px;
+    background: linear-gradient(135deg, #ff8abd12, #ff4f9b12);
+    border: 1px solid #ff8abd30;
+}
+
+/* ปุ่มพื้นฐาน */
+button {
+    border: 0;
+    border-radius: 50px;
+    padding: 15px 28px;
+    font-size: 17px;
+    font-weight: 800;
+    cursor: pointer;
+    white-space: nowrap;
+    touch-action: manipulation;
+    letter-spacing: 1px;
+    transition:
+        transform .2s ease,
+        box-shadow .2s ease,
+        background .2s ease;
+}
+
+/* YES */
+#yes {
+    color: white;
+    background: linear-gradient(135deg, #ff75b2, #ff3289);
+    box-shadow:
+        0 5px 0 #c91f68,
+        0 8px 22px #ff4f9b66;
+    position: relative;
+    z-index: 2;
+}
+
+#yes:hover {
+    transform: translateY(-4px) scale(1.06);
+    box-shadow:
+        0 7px 0 #c91f68,
+        0 12px 28px #ff4f9b99;
+}
+
+#yes:active {
+    transform: translateY(3px) scale(.97);
+    box-shadow: 0 2px 0 #c91f68;
+}
+
+/* NO */
+#no {
+    color: #fff;
+    background: linear-gradient(135deg, #777, #393044);
+    box-shadow:
+        0 5px 0 #211b29,
+        0 8px 18px #0006;
+    position: relative;
+    z-index: 3;
+}
+
+#no:hover {
+    background: linear-gradient(135deg, #999, #51435c);
+}
+
+/* ข้อความใต้ปุ่ม */
+.button-hint {
+    font-size: 13px;
+    color: #dca3bf;
+    margin-top: -4px;
+    opacity: .85;
+}
+
+#result {
+    display: none;
+    color: #ff9cc8;
+    font-size: 25px;
+    line-height: 1.8;
+}
+
+/* JUMPSCARE */
+#scare {
+    display: none;
+    position: fixed;
+    inset: 0;
+    background: #000;
+    z-index: 99;
+    align-items: center;
+    justify-content: center;
+    flex-direction: column;
+}
+
+#ghost {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    position: absolute;
+    inset: 0;
+}
+
+.scare-text {
+    z-index: 2;
+    color: red;
+    font-size: clamp(35px, 8vw, 75px);
+    font-weight: 1000;
+    text-shadow: 0 0 20px red;
+    animation: shake .08s infinite;
+}
+
+@keyframes shake {
+    0% { transform: translate(3px,-2px); }
+    50% { transform: translate(-3px,2px); }
+    100% { transform: translate(2px,3px); }
+}
+
+#after {
+    display: none;
+    position: fixed;
+    inset: 0;
+    background: #080008;
+    z-index: 100;
+    align-items: center;
+    justify-content: center;
+    flex-direction: column;
+    text-align: center;
+    padding: 20px;
+}
+
+#after h1 {
+    color: red;
+}
+
+.small {
+    font-size: 16px;
+    color: #ffb4d2;
+}
+
+/* มือถือ */
+@media (max-width: 380px) {
+    .card {
+        padding: 28px 15px;
+    }
+
+    .buttons {
+        gap: 12px;
+    }
+
+    button {
+        padding: 13px 22px;
+        font-size: 15px;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<div class="card">
+
+    <div class="heart">💗</div>
+
+    <img
+        class="cat"
+        src="cute-cat-gif-02-kitten-hugging-heart.gif"
+        alt="Cute Cat"
+    >
+
+    <p>มีอะไรอยากถามเตี้ยหน่อยนะ 🥺</p>
+
+    <h1>เป็นแฟนกันไหม?</h1>
+
+    <div class="buttons" id="buttonArea">
+        <button id="yes">YES ❤️</button>
+        <button id="no">NO 💔</button>
+    </div>
+
+    <div class="button-hint" id="hint">
+        เลือกคำตอบให้เค้าหน่อยนะ 💕
+    </div>
+
+    <div id="result">
+        🎉💗<br>
+        ตกลงเป็นแฟนกันแล้วนะ!<br>
+        <br>
+        💕
+    </div>
+
+</div>
+
+<div id="scare">
+    <iframe
+        id="ghost"
+        src="https://tenor.com/embed/25005890"
+        frameborder="0"
+        allowfullscreen>
+    </iframe>
+
+    <div class="scare-text">!!!!!!!!</div>
+</div>
+
+<div id="after">
+    <h1>555555 โดนหลอกแล้ว!!!</h1>
+    <div style="font-size:100px">💀</div>
+    <p>อย่ากด NO อีกนะ ❤️</p>
+    <p class="small">กำลังกลับไปหน้าเดิม...</p>
+</div>
+
+<script>
+const no = document.getElementById("no");
+const yes = document.getElementById("yes");
+const area = document.getElementById("buttonArea");
+
+let count = 0;
+let locked = false;
+let moving = false;
+
+function moveNo() {
+    if (locked || moving) return;
+
+    moving = true;
+    count++;
+
+    if (count >= 5) {
+        moving = false;
+        jumpscare();
+        return;
+    }
+
+    no.style.position = "absolute";
+    no.style.margin = "0";
+
+    const padding = 5;
+
+    const maxX = Math.max(
+        padding,
+        area.clientWidth - no.offsetWidth - padding
+    );
+
+    const maxY = Math.max(
+        padding,
+        area.clientHeight - no.offsetHeight - padding
+    );
+
+    const x = padding + Math.random() * (maxX - padding);
+    const y = padding + Math.random() * (maxY - padding);
+
+    no.style.left = Math.min(Math.max(padding, x), maxX) + "px";
+    no.style.top = Math.min(Math.max(padding, y), maxY) + "px";
+
+    setTimeout(() => {
+        moving = false;
+    }, 180);
+}
+
+no.addEventListener("mouseenter", moveNo);
+
+no.addEventListener("touchstart", function(e) {
+    e.preventDefault();
+    moveNo();
+}, { passive: false });
+
+no.addEventListener("click", function(e) {
+    e.preventDefault();
+    moveNo();
+});
+
+function jumpscare() {
+    locked = true;
+
+    document.getElementById("scare").style.display = "flex";
+
+    try {
+        const ctx = new (window.AudioContext || window.webkitAudioContext)();
+        const osc = ctx.createOscillator();
+        const gain = ctx.createGain();
+
+        osc.type = "sawtooth";
+        osc.frequency.setValueAtTime(900, ctx.currentTime);
+        osc.frequency.exponentialRampToValueAtTime(
+            100, ctx.currentTime + 0.7
+        );
+
+        gain.gain.setValueAtTime(0.3, ctx.currentTime);
+        gain.gain.exponentialRampToValueAtTime(
+            0.001, ctx.currentTime + 0.8
+        );
+
+        osc.connect(gain);
+        gain.connect(ctx.destination);
+
+        osc.start();
+        osc.stop(ctx.currentTime + 0.8);
+    } catch(e) {}
+
+    setTimeout(() => {
+        document.getElementById("scare").style.display = "none";
+        document.getElementById("after").style.display = "flex";
+
+        setTimeout(() => {
+            document.getElementById("after").style.display = "none";
+
+            no.style.position = "relative";
+            no.style.left = "";
+            no.style.top = "";
+            no.style.margin = "";
+
+            count = 0;
+            locked = false;
+            moving = false;
+        }, 2000);
+    }, 2200);
+}
+
+yes.addEventListener("click", () => {
+    locked = true;
+
+    document.querySelector(".heart").textContent = "💖";
+    document.querySelector("h1").textContent = "เย้!!!";
+    document.querySelector("p").style.display = "none";
+    document.querySelector(".buttons").style.display = "none";
+    document.getElementById("hint").style.display = "none";
+    document.getElementById("result").style.display = "block";
+});
+</script>
+
+</body>
+</html>
