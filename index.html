@@ -263,8 +263,8 @@ const SUPABASE_ANON_KEY = "sb_publishable_DkoWB0IDDgodellT5vgcLQ_YdqIhKdI";
 let db = null;
 
 if (
-    SUPABASE_URL.startsWith("") &&
-    !SUPABASE_ANON_KEY.includes("")
+    SUPABASE_URL.startsWith("https://") &&
+    !SUPABASE_ANON_KEY.includes("ใส่_")
 ) {
     db = window.supabase.createClient(
         SUPABASE_URL,
