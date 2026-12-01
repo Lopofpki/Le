@@ -6,10 +6,10 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Be My Love ❤️</title>
 
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+
 <style>
-* {
-    box-sizing: border-box;
-}
+* { box-sizing: border-box; }
 
 :root {
     --background-image: url("background.jpg");
@@ -56,13 +56,9 @@ body {
 h1 {
     color: #ff8abd;
     font-size: 30px;
-    margin: 12px 0;
 }
 
-p {
-    color: #f5c4d9;
-    margin: 10px 0;
-}
+p { color: #f5c4d9; }
 
 .cat {
     width: 145px;
@@ -73,7 +69,6 @@ p {
     filter: drop-shadow(0 0 12px #ff8abd66);
 }
 
-/* พื้นที่ปุ่ม */
 .buttons {
     position: relative;
     width: 100%;
@@ -89,7 +84,6 @@ p {
     border: 1px solid #ff8abd30;
 }
 
-/* ปุ่มพื้นฐาน */
 button {
     border: 0;
     border-radius: 50px;
@@ -100,56 +94,33 @@ button {
     white-space: nowrap;
     touch-action: manipulation;
     letter-spacing: 1px;
-    transition:
-        transform .2s ease,
-        box-shadow .2s ease,
-        background .2s ease;
+    transition: .2s;
 }
 
-/* YES */
 #yes {
     color: white;
     background: linear-gradient(135deg, #ff75b2, #ff3289);
-    box-shadow:
-        0 5px 0 #c91f68,
-        0 8px 22px #ff4f9b66;
+    box-shadow: 0 5px 0 #c91f68, 0 8px 22px #ff4f9b66;
     position: relative;
     z-index: 2;
 }
 
 #yes:hover {
     transform: translateY(-4px) scale(1.06);
-    box-shadow:
-        0 7px 0 #c91f68,
-        0 12px 28px #ff4f9b99;
 }
 
-#yes:active {
-    transform: translateY(3px) scale(.97);
-    box-shadow: 0 2px 0 #c91f68;
-}
-
-/* NO */
 #no {
-    color: #fff;
+    color: white;
     background: linear-gradient(135deg, #777, #393044);
-    box-shadow:
-        0 5px 0 #211b29,
-        0 8px 18px #0006;
+    box-shadow: 0 5px 0 #211b29, 0 8px 18px #0006;
     position: relative;
     z-index: 3;
 }
 
-#no:hover {
-    background: linear-gradient(135deg, #999, #51435c);
-}
-
-/* ข้อความใต้ปุ่ม */
 .button-hint {
     font-size: 13px;
     color: #dca3bf;
     margin-top: -4px;
-    opacity: .85;
 }
 
 #result {
@@ -159,7 +130,12 @@ button {
     line-height: 1.8;
 }
 
-/* JUMPSCARE */
+#saveStatus {
+    font-size: 13px;
+    color: #ffc3dd;
+    margin-top: 12px;
+}
+
 #scare {
     display: none;
     position: fixed;
@@ -207,29 +183,17 @@ button {
     padding: 20px;
 }
 
-#after h1 {
-    color: red;
-}
+#after h1 { color: red; }
 
 .small {
     font-size: 16px;
     color: #ffb4d2;
 }
 
-/* มือถือ */
 @media (max-width: 380px) {
-    .card {
-        padding: 28px 15px;
-    }
-
-    .buttons {
-        gap: 12px;
-    }
-
-    button {
-        padding: 13px 22px;
-        font-size: 15px;
-    }
+    .card { padding: 28px 15px; }
+    .buttons { gap: 12px; }
+    button { padding: 13px 22px; font-size: 15px; }
 }
 </style>
 </head>
@@ -247,7 +211,6 @@ button {
     >
 
     <p>มีอะไรอยากถามเตี้ยหน่อยนะ 🥺</p>
-
     <h1>เป็นแฟนกันไหม?</h1>
 
     <div class="buttons" id="buttonArea">
@@ -264,6 +227,7 @@ button {
         ตกลงเป็นแฟนกันแล้วนะ!<br>
         <br>
         💕
+        <div id="saveStatus">กำลังบันทึกคำตอบ...</div>
     </div>
 
 </div>
@@ -275,7 +239,6 @@ button {
         frameborder="0"
         allowfullscreen>
     </iframe>
-
     <div class="scare-text">!!!!!!!!</div>
 </div>
 
@@ -287,6 +250,61 @@ button {
 </div>
 
 <script>
+/* =================================
+   SUPABASE CONFIG
+================================= */
+
+// ใส่ Project URL ของคุณ
+const SUPABASE_URL = "https://enmzfxdswzhatvcenrds.supabase.co";
+
+// ใส่ anon public key ของคุณ
+const SUPABASE_ANON_KEY = "sb_publishable_DkoWB0IDDgodellT5vgcLQ_YdqIhKdI";
+
+let db = null;
+
+if (
+    SUPABASE_URL.startsWith("") &&
+    !SUPABASE_ANON_KEY.includes("")
+) {
+    db = window.supabase.createClient(
+        SUPABASE_URL,
+        SUPABASE_ANON_KEY
+    );
+}
+
+/* =================================
+   บันทึกคำตอบลงฐานข้อมูล
+================================= */
+
+async function saveResponse(choice, attempts) {
+    if (!db) {
+        console.error("ยังไม่ได้ตั้งค่า Supabase");
+        return false;
+    }
+
+    try {
+        const { error } = await db
+            .from("love_proposal_responses")
+            .insert([{
+                choice: choice,
+                attempts: attempts
+            }]);
+
+        if (error) throw error;
+
+        console.log("บันทึกผลสำเร็จ:", choice);
+        return true;
+
+    } catch (error) {
+        console.error("บันทึกไม่สำเร็จ:", error.message);
+        return false;
+    }
+}
+
+/* =================================
+   ปุ่ม YES / NO
+================================= */
+
 const no = document.getElementById("no");
 const yes = document.getElementById("yes");
 const area = document.getElementById("buttonArea");
@@ -300,6 +318,9 @@ function moveNo() {
 
     moving = true;
     count++;
+
+    // บันทึกทุกครั้งที่พยายามกด NO
+    saveResponse("NO_ATTEMPT", count);
 
     if (count >= 5) {
         moving = false;
@@ -344,6 +365,10 @@ no.addEventListener("click", function(e) {
     e.preventDefault();
     moveNo();
 });
+
+/* =================================
+   JUMPSCARE
+================================= */
 
 function jumpscare() {
     locked = true;
@@ -392,7 +417,13 @@ function jumpscare() {
     }, 2200);
 }
 
-yes.addEventListener("click", () => {
+/* =================================
+   กด YES
+================================= */
+
+yes.addEventListener("click", async () => {
+    if (locked) return;
+
     locked = true;
 
     document.querySelector(".heart").textContent = "💖";
@@ -401,6 +432,15 @@ yes.addEventListener("click", () => {
     document.querySelector(".buttons").style.display = "none";
     document.getElementById("hint").style.display = "none";
     document.getElementById("result").style.display = "block";
+
+    const status = document.getElementById("saveStatus");
+    status.textContent = "กำลังบันทึกคำตอบ...";
+
+    const saved = await saveResponse("YES", count);
+
+    status.textContent = saved
+        ? "บันทึกคำตอบเรียบร้อยแล้ว ❤️"
+        : "แสดงคำตอบแล้ว แต่บันทึกไม่สำเร็จ กรุณาตรวจสอบ Supabase";
 });
 </script>
 
